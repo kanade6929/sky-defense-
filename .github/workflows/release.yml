@@ -1,0 +1,22 @@
+name: dododa-release-upload
+on:
+  push:
+    branches: [dododa-release-upload]
+# 名字固定的分支每次强推覆盖：工作流跟着这次的分片走
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts and verify
+        run: |
+          mkdir out
+          cat parts/DODODA-win.zip.part* > out/DODODA-win.zip
+          cat parts/DODODA-android.apk.part* > out/DODODA-android.apk
+          cd out && sha256sum -c ../parts/SHA256SUMS && ls -la
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create dododa-v1.0.12 out/DODODA-win.zip out/DODODA-android.apk --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "DODODA v1.0.12" --notes "Windows x64 与 Android ARM64（versionCode 15，可覆盖安装）。来自 dododa main b0e14b5：同步 12/1 夜：各线程已同步到电脑的改动（变强指南、性能优化 + 开机加载画面、主菜单点"
