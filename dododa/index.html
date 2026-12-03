@@ -2,6 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<script>
+/* 每次打开都从顶部开始：关掉浏览器「记住上次滚动位置」、清掉网址里的 #锚点；用户自己动过就不再拉回 */
+(function(){var u=0;try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){u=1},{passive:true,once:true})});
+function top(){if(u)return;if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var d=document.documentElement;d.style.scrollBehavior='auto';scrollTo(0,0);d.style.scrollBehavior=''}
+top();addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();setTimeout(top,80)});addEventListener('pageshow',function(e){if(e.persisted){u=0;top()}})})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>爆音坠落 DODODA</title>
 <meta name="description" content="《爆音坠落 DODODA》：俯视角弹幕射击 × 卡牌构筑。主唱 RITSU 开着音箱机甲一路砸穿地下舞台。试玩版开放下载，正式版预计 2027 年发售。">
