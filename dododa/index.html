@@ -140,6 +140,13 @@ section{position:relative}
 [data-rev="pop"].in{transform:rotate(var(--r,0deg))}
 
 /* ============ 怎么玩（奶白印刷纸） ============ */
+.pv{background:var(--deep);color:var(--cream);padding:clamp(70px,12vw,120px) 0 clamp(60px,10vw,100px);overflow:hidden}
+.pv::before{content:"";position:absolute;left:-30px;bottom:30px;width:360px;height:260px;background-image:radial-gradient(circle,#1D2A6E 32%,transparent 35%);background-size:18px 18px;-webkit-mask-image:linear-gradient(30deg,#000,transparent 75%);mask-image:linear-gradient(30deg,#000,transparent 75%)}
+.pv .kicker{background:var(--yellow);color:var(--ink)}
+.pv .h .hl{color:var(--ink)}
+.pv .sub{font-size:clamp(17px,2.4vw,22px);margin:10px 0 28px;opacity:.9}
+.pv .frame{position:relative;border:4px solid var(--ink);background:#000;box-shadow:12px 12px 0 0 var(--mag),12px 12px 0 4px var(--ink)}
+.pv video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .play{background:var(--cream);color:var(--ink);padding:clamp(70px,13vw,130px) 0 clamp(80px,12vw,120px);overflow:hidden}
 .play::before{content:"";position:absolute;right:-40px;top:40px;width:380px;height:300px;background-image:radial-gradient(circle,#e9dcbb 32%,transparent 35%);background-size:18px 18px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 75%);mask-image:linear-gradient(200deg,#000,transparent 75%)}
 .cards{display:grid;gap:clamp(44px,7vw,40px);margin-top:clamp(40px,7vw,64px);grid-template-columns:1fr}
@@ -316,6 +323,15 @@ details ol{margin:12px 0 0 1.3em}details li{margin:5px 0}details p{margin-top:10
   <span>DEMO PLAYABLE NOW</span><span class="cn">试玩版开放下载</span><span>DO-DO-DA!</span><span class="cn">2027 发售</span><span>ECHO BAY RIOT</span><span class="cn">爆音坠落</span>
   <span>DEMO PLAYABLE NOW</span><span class="cn">试玩版开放下载</span><span>DO-DO-DA!</span><span class="cn">2027 发售</span><span>ECHO BAY RIOT</span><span class="cn">爆音坠落</span>
 </div></div>
+
+<section class="pv" id="pv">
+  <div class="wrap">
+    <div data-rev="l"><span class="kicker">TRAILER</span>
+    <h2 class="h">先看<span class="hl">实战</span></h2>
+    <p class="sub">一分钟宣传片：开卡包、六种 REMIX 进化、FEVER 清场。</p></div>
+    <div class="frame" data-rev><video src="video/promo.mp4" poster="video/poster.webp" controls playsinline preload="none"></video></div>
+  </div>
+</section>
 
 <section class="play" id="play">
   <div class="wrap">
