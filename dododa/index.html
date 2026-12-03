@@ -416,6 +416,7 @@ details ol{margin:12px 0 0 1.3em}details li{margin:5px 0}details p{margin-top:10
       <div class="btns">
         <a class="btn" id="dl" href="https://github.com/kanade6929/sky-defense-/releases/download/dododa-v1.0.16/DODODA-win.zip" download>Windows 版<small id="dl-size">ZIP · 149MB</small></a>
         <a class="btn alt" id="dl-android" href="https://github.com/kanade6929/sky-defense-/releases/download/dododa-v1.0.16/DODODA-android.apk" download>Android 版<small>APK · 150MB</small></a>
+        <a class="btn alt" id="dl-mac" href="https://github.com/kanade6929/sky-defense-/releases/download/dododa-v1.0.16/DODODA-mac.zip" download>Mac 版<small>ZIP · 170MB</small></a>
       </div>
       <p class="note" id="ios-note" hidden><b>iPhone / iPad 暂时玩不了。</b>可以用电脑或安卓手机打开这个页面下载。</p>
       <details>
@@ -426,7 +427,8 @@ details ol{margin:12px 0 0 1.3em}details li{margin:5px 0}details p{margin-top:10
           <li>双击 DODODA.exe。提示“已保护你的电脑”时，点「更多信息 → 仍要运行」。</li>
         </ol>
         <p><b style="color:var(--yellow);font-weight:400">Android：</b>用手机自带浏览器下载 <b>DODODA-android.apk</b>（约 150MB），点开安装，按提示允许“安装未知来源应用”。横屏玩，建议戴耳机。</p>
-        <p style="color:#9fa2c8">需要 Windows 10/11 64 位 · Android 7 以上 64 位手机</p>
+        <p><b style="color:var(--yellow);font-weight:400">Mac：</b>下载 <b>DODODA-mac.zip</b>（约 170MB），双击解压，把「爆音坠落 DODODA」拖进「应用程序」再打开。提示“无法验证开发者”时，到「系统设置 → 隐私与安全性」，往下点「仍要打开」。</p>
+        <p style="color:#9fa2c8">需要 Windows 10/11 64 位 · macOS 11 以上（推荐 M1 Pro / M2 及以上） · Android 7 以上 64 位手机</p>
       </details>
     </div>
   </div>
@@ -476,12 +478,13 @@ details ol{margin:12px 0 0 1.3em}details li{margin:5px 0}details p{margin-top:10
   },{passive:true});
 
   // 按设备把对应的下载按钮放前面
-  var isAnd=/Android/i.test(ua), isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isAnd=/Android/i.test(ua), isMac=/Macintosh/i.test(ua)&&!(navigator.maxTouchPoints>1), isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(isAnd){$('#dl-android').classList.add('main');$('#dl-android').classList.remove('alt');$('#dl').classList.add('alt')}
+  if(isMac){$('#dl-mac').classList.add('main');$('#dl-mac').classList.remove('alt');$('#dl').classList.add('alt')}
   if(isIOS)$('#ios-note').hidden=false;
   // 微信 / 微博 / QQ 内置浏览器下不了安装包：点下载时提示换浏览器
   var inApp=/MicroMessenger|Weibo|QQ\//i.test(ua), wx=$('#wx');
-  if(inApp){[$('#dl'),$('#dl-android')].forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();wx.classList.add('show')})})}
+  if(inApp){[$('#dl'),$('#dl-android'),$('#dl-mac')].forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();wx.classList.add('show')})})}
   $('#wx-x').addEventListener('click',function(){wx.classList.remove('show')});
 })();
 </script>
