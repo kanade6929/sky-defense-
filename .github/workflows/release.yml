@@ -1,0 +1,23 @@
+name: dododa-release-upload
+on:
+  push:
+    branches: [dododa-release-upload]
+# 名字固定的分支每次强推覆盖：工作流跟着这次的分片走
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts and verify
+        run: |
+          mkdir out
+          cat parts/DODODA-win.zip.part* > out/DODODA-win.zip
+          cat parts/DODODA-android.apk.part* > out/DODODA-android.apk
+          cat parts/DODODA-mac.zip.part* > out/DODODA-mac.zip
+          cd out && sha256sum -c ../parts/SHA256SUMS && ls -la
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create dododa-v1.0.22 out/DODODA-win.zip out/DODODA-android.apk out/DODODA-mac.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "DODODA v1.0.22" --notes "Windows x64、Android ARM64、macOS 通用版（versionCode 25，可覆盖安装）。来自 dododa main 10bbb90：Merge remote-tracking branch 'origin/main'"
