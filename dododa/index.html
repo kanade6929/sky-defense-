@@ -241,7 +241,7 @@ details ol{margin:12px 0 0 1.3em}details li{margin:5px 0}details p{margin-top:10
 .tutor{position:absolute;right:clamp(-10px,1vw,30px);top:clamp(-120px,-17vw,-70px);width:clamp(112px,24vw,200px);z-index:3;--r:6deg;pointer-events:none}
 .tutor img{filter:drop-shadow(5px 6px 0 var(--ink))}
 .tutor img{position:relative;z-index:1}
-.tutor .say{position:absolute;z-index:2;right:86%;top:26%;background:#fff;color:var(--ink);border:3px solid var(--ink);font-family:var(--cn);font-size:clamp(13px,3.2vw,17px);padding:6px 12px;white-space:nowrap;transform:rotate(-8deg);box-shadow:4px 4px 0 var(--mag)}
+.tutor .say{position:absolute;z-index:0;right:76%;top:26%;padding-right:34px !important;background:#fff;color:var(--ink);border:3px solid var(--ink);font-family:var(--cn);font-size:clamp(13px,3.2vw,17px);padding:6px 12px;white-space:nowrap;transform:rotate(-8deg);box-shadow:4px 4px 0 var(--mag)}
 .foot{position:relative;z-index:2;margin-top:clamp(60px,9vw,90px);background:var(--ink);color:#b9b9c6;font-size:14.5px;padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
 .foot b{color:var(--cream);font-family:var(--en);letter-spacing:.06em}
 
@@ -268,6 +268,7 @@ details ol{margin:12px 0 0 1.3em}details li{margin:5px 0}details p{margin-top:10
   .cards{grid-template-columns:repeat(3,1fr);align-items:start}
   .card.c2 .art{max-width:112px;top:-84px}
   .tutor{width:250px;right:-120px;top:-50px}
+  .tutor .say{right:88%}
   .card{padding:30px 26px 34px}
   .card p{font-size:18.5px}
   .card:nth-child(2){margin-top:44px}.card:nth-child(3){margin-top:88px}
